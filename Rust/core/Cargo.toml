@@ -138,13 +138,13 @@ path = "src/bin/goose-perf-budget.rs"
 [dependencies]
 crc32fast = "1.4"
 hex = "0.4"
-rusqlite = { version = "0.37", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled", "fallible_uint"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 sha2 = "0.10"
 thiserror = "2.0"
 tungstenite = "0.28"
-zip = "0.6"
+zip = { version = "9.0", default-features = false, features = ["aes-crypto", "bzip2", "deflate", "time", "zstd"] }
 
 [dev-dependencies]
 tempfile = "3.13"

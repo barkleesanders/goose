@@ -1037,6 +1037,7 @@ fn raw_export_sqlite_zip_entry_name<R: io::Read + io::Seek>(
 ) -> Option<String> {
     let matches = archive
         .file_names()
+        .filter_map(Result::ok)
         .filter_map(|name| {
             let normalized = name.replace('\\', "/");
             if normalized == "data/goose.sqlite" || normalized.ends_with("/data/goose.sqlite") {

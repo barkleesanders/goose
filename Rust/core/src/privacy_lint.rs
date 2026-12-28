@@ -224,7 +224,13 @@ fn lint_file_path(
             entry.read_to_end(&mut bytes).map_err(|source| {
                 GooseError::message(format!("cannot read zip bytes: {source}"))
             })?;
-            let entry_path = format!("{display_path}!{}", entry.name());
+            // zip 9 fails on a name it cannot decode; lint the entry anyway under its
+            // lossy name.
+            let entry_name = entry.name().map_or_else(
+                |_| String::from_utf8_lossy(entry.name_raw()).into_owned(),
+                |name| name.into_owned(),
+            );
+            let entry_path = format!("{display_path}!{entry_name}");
             files.push(lint_bytes(&entry_path, &bytes));
         }
         return Ok(());
